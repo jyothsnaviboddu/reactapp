@@ -1,14 +1,15 @@
 import { configureStore } from '@reduxjs/toolkit'
-import counterReducer from '../Features/Counter/counterSlice'
-import todolistReducer from '../Features/Todolist/TodolistSlice'
-import commentReducer from '../Features/Comments/CommentSlice'
-import countReducer from '../Features/Counterpath/CounterSlice'
+import { setupListeners } from '@reduxjs/toolkit/query'
+import { productsApi } from '../Services/Products'
+import { recipesApi } from '../Services/Recipes'
 
-export default configureStore({
+export const store = configureStore({
   reducer: {
-        countR:counterReducer,
-        todoR:todolistReducer,
-        commentR:commentReducer,
-        cReducer:countReducer
-  }
+   
+    [productsApi.reducerPath]: productsApi.reducer,
+    [recipesApi.reducerPath]:recipesApi.reducer
+  },
+  middleware: (getDefaultMiddleware) =>
+    getDefaultMiddleware().concat(productsApi.middleware,recipesApi.middleware),
 })
+setupListeners(store.dispatch)
